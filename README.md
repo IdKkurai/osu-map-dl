@@ -64,3 +64,7 @@ Maps already in that folder are skipped.
 - **Stop downloading:** press Ctrl+C.
 
 Maps come from third-party mirrors (catboy.best, nerinyan.moe, osu.direct). This project is not affiliated with them or with osu!.
+
+## Credits
+
+Inspired by [roogue/osu-collector-dl](https://github.com/roogue/osu-collector-dl) (MIT). Check it out if you also need `.osdb` collection files.
