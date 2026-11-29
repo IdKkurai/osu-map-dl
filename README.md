@@ -5,12 +5,18 @@ Works on Windows and Linux. Needs only Python 3.8 or newer.
 
 ## Get it
 
-On the GitHub page click **Code > Download ZIP**, then extract it.
+Open the [latest release](https://github.com/IdKkurai/osu-map-dl/releases/latest), download one file and extract it:
+
+- Windows: `osu-map-dl-windows.zip`
+- Linux: `osu-map-dl-linux.zip`
+
+In the source code, the same files are in the `windows` and `linux` folders.
+Each folder works on its own. Keep its files together.
 
 ## Windows
 
 1. Install Python from <https://www.python.org/downloads/>. Tick **Add python.exe to PATH**.
-2. Open the `windows` folder and double-click `start.bat`.
+2. Double-click `start.bat`.
 3. Paste IDs or links and press Enter.
 
 ## Linux
@@ -22,12 +28,12 @@ On the GitHub page click **Code > Download ZIP**, then extract it.
 2. Open a terminal in the extracted folder and run:
 
    ```sh
-   sh linux/start.sh
+   sh start.sh
    ```
 
 3. Paste IDs or links and press Enter.
 
-You can also pass IDs directly: `sh linux/start.sh c44 129891`
+You can also pass IDs directly: `sh start.sh c44 129891`
 
 ## What to type
 
@@ -64,6 +70,11 @@ Maps already in that folder are skipped.
 - **Stop downloading:** press Ctrl+C.
 
 Maps come from third-party mirrors (catboy.best, nerinyan.moe, osu.direct). This project is not affiliated with them or with osu!.
+
+## Development
+
+`windows/` and `linux/` hold identical copies of `osu_map_dl.py` and `config.json`.
+Edit both, then run `python3 tests/test_offline.py`.
 
 ## Credits
 

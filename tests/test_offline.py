@@ -1,7 +1,10 @@
 """Offline self-check with a fake mirror: python tests/test_offline.py"""
 import sys, io, zipfile, json, tempfile, urllib.error
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1])); import osu_map_dl as m
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'windows')); import osu_map_dl as m
+ROOT=Path(__file__).resolve().parents[1]
+for n in ('osu_map_dl.py','config.json'):
+    assert (ROOT/'windows'/n).read_bytes()==(ROOT/'linux'/n).read_bytes(), n+' differs between windows/ and linux/'
 m.DELAY=0
 b=io.BytesIO(); zipfile.ZipFile(b,'w').writestr('a.osu','x'); osz=b.getvalue()
 class R(io.BytesIO):
