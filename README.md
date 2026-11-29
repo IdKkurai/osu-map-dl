@@ -10,7 +10,7 @@ On the GitHub page click **Code > Download ZIP**, then extract it.
 ## Windows
 
 1. Install Python from <https://www.python.org/downloads/>. Tick **Add python.exe to PATH**.
-2. Double-click `start.bat`.
+2. Open the `windows` folder and double-click `start.bat`.
 3. Paste IDs or links and press Enter.
 
 ## Linux
@@ -22,12 +22,12 @@ On the GitHub page click **Code > Download ZIP**, then extract it.
 2. Open a terminal in the extracted folder and run:
 
    ```sh
-   sh start.sh
+   sh linux/start.sh
    ```
 
 3. Paste IDs or links and press Enter.
 
-You can also pass IDs directly: `sh start.sh c44 129891`
+You can also pass IDs directly: `sh linux/start.sh c44 129891`
 
 ## What to type
 
