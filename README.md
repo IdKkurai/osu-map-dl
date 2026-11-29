@@ -35,6 +35,24 @@ Each folder works on its own. Keep its files together.
 
 You can also pass IDs directly: `sh start.sh c44 129891`
 
+### Install as a command (optional)
+
+```sh
+curl -L https://github.com/IdKkurai/osu-map-dl/archive/refs/heads/main.tar.gz | tar xz
+sh osu-map-dl-main/linux/install.sh
+osu-map-dl c44
+```
+
+No `sudo` needed. Maps are saved in `~/osu-maps`.
+Settings are in `~/.local/share/osu-map-dl/config.json`.
+To update, run the first two commands again. Your settings are kept.
+
+To uninstall (downloaded maps stay):
+
+```sh
+rm -r ~/.local/share/osu-map-dl ~/.local/bin/osu-map-dl
+```
+
 ## What to type
 
 | Input | Meaning |

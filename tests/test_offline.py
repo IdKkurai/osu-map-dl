@@ -36,3 +36,15 @@ m.download=slow; t=time.time()
 assert m.run([f's{i}' for i in range(1,11)], Path(tempfile.mkdtemp()), 5)==[]
 el=time.time()-t; print(el); assert el<2
 print("PARALLEL OK")
+if sys.platform.startswith('linux'):
+    import os, subprocess
+    home=tempfile.mkdtemp(); env={**os.environ,'HOME':home}
+    app=Path(home,'.local/share/osu-map-dl')
+    def sh(*a): return subprocess.run(a,env=env,capture_output=True,text=True)
+    assert sh('sh',str(ROOT/'linux/install.sh')).returncode==0
+    assert json.loads((app/'config.json').read_text())['directory']==home+'/osu-maps'
+    (app/'config.json').write_text('{"directory": "", "concurrency": 2}')
+    assert sh('sh',str(ROOT/'linux/install.sh')).returncode==0
+    assert '"concurrency": 2' in (app/'config.json').read_text()
+    r=sh(home+'/.local/bin/osu-map-dl','abc'); assert r.returncode==1 and 'Not an ID' in r.stdout, r
+    print("INSTALL OK")
