@@ -68,3 +68,5 @@ Maps come from third-party mirrors (catboy.best, nerinyan.moe, osu.direct). This
 ## Credits
 
 Inspired by [roogue/osu-collector-dl](https://github.com/roogue/osu-collector-dl) (MIT). Check it out if you also need `.osdb` collection files.
+
+Code and guide written with help from [Claude](https://claude.ai) by Anthropic.
