@@ -10,8 +10,7 @@ Open the [latest release](https://github.com/IdKkurai/osu-map-dl/releases/latest
 - Windows: `osu-map-dl-windows.zip`
 - Linux: `osu-map-dl-linux.zip`
 
-In the source code, the same files are in the `windows` and `linux` folders.
-Each folder works on its own. Keep its files together.
+Keep the files together in one folder.
 
 ## Windows
 
@@ -39,7 +38,7 @@ You can also pass IDs directly: `sh start.sh c44 129891`
 
 ```sh
 curl -L https://github.com/IdKkurai/osu-map-dl/archive/refs/heads/main.tar.gz | tar xz
-sh osu-map-dl-main/linux/install.sh
+sh osu-map-dl-main/install.sh
 osu-map-dl c44
 ```
 
@@ -91,8 +90,7 @@ Maps come from third-party mirrors (catboy.best, nerinyan.moe, osu.direct). This
 
 ## Development
 
-`windows/` and `linux/` hold identical copies of `osu_map_dl.py` and `config.json`.
-Edit both, then run `python3 tests/test_offline.py`.
+Run `python3 tests/test_offline.py` after changes.
 
 ## Credits
 

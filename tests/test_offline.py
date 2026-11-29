@@ -1,10 +1,8 @@
 """Offline self-check with a fake mirror: python tests/test_offline.py"""
 import sys, io, zipfile, json, tempfile, urllib.error
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'windows')); import osu_map_dl as m
+sys.path.insert(0,str(Path(__file__).resolve().parents[1])); import osu_map_dl as m
 ROOT=Path(__file__).resolve().parents[1]
-for n in ('osu_map_dl.py','config.json'):
-    assert (ROOT/'windows'/n).read_bytes()==(ROOT/'linux'/n).read_bytes(), n+' differs between windows/ and linux/'
 m.DELAY=0
 b=io.BytesIO(); zipfile.ZipFile(b,'w').writestr('a.osu','x'); osz=b.getvalue()
 class R(io.BytesIO):
@@ -41,10 +39,10 @@ if sys.platform.startswith('linux'):
     home=tempfile.mkdtemp(); env={**os.environ,'HOME':home}
     app=Path(home,'.local/share/osu-map-dl')
     def sh(*a): return subprocess.run(a,env=env,capture_output=True,text=True)
-    assert sh('sh',str(ROOT/'linux/install.sh')).returncode==0
+    assert sh('sh',str(ROOT/'install.sh')).returncode==0
     assert json.loads((app/'config.json').read_text())['directory']==home+'/osu-maps'
     (app/'config.json').write_text('{"directory": "", "concurrency": 2}')
-    assert sh('sh',str(ROOT/'linux/install.sh')).returncode==0
+    assert sh('sh',str(ROOT/'install.sh')).returncode==0
     assert '"concurrency": 2' in (app/'config.json').read_text()
     r=sh(home+'/.local/bin/osu-map-dl','abc'); assert r.returncode==1 and 'Not an ID' in r.stdout, r
     print("INSTALL OK")
