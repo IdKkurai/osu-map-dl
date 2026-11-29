@@ -98,4 +98,4 @@ Edit both, then run `python3 tests/test_offline.py`.
 
 Inspired by [roogue/osu-collector-dl](https://github.com/roogue/osu-collector-dl) (MIT). Check it out if you also need `.osdb` collection files.
 
-Code and guide written with help from [Claude](https://claude.ai) by Anthropic.
+A little help from Claude.
